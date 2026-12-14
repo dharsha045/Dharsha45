@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Share2, Copy, Check, Globe, QrCode, ShieldCheck, Heart, ExternalLink, Smartphone } from 'lucide-react';
+import { X, Share2, Copy, Check, Globe, QrCode, ShieldCheck, Heart, ExternalLink } from 'lucide-react';
 import { soundManager } from '../utils/audioAlert';
 
 interface ShareAppModalProps {
@@ -24,14 +24,8 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
 
   if (!isOpen) return null;
 
-  // The deployed GitHub Pages public link (tested HTTP 200, openable by anyone globally on mobile/PC)
-  const githubPagesLiveUrl = 'https://dharsha045.github.io/Dharsha45/';
-
-  // The active session development URL
-  const devAppUrl = 'https://ais-dev-jvjujadx5wkfmd3xdujcsp-172412249995.asia-southeast1.run.app';
-
-  // Primary URL is the real public website that opens anywhere without login wall
-  const primaryUrl = githubPagesLiveUrl;
+  // Unified custom domain URL
+  const customUrl = 'https://lifelinkblood.in';
 
   const handleCopy = (text: string, key: string) => {
     soundManager.playSuccessSound();
@@ -40,13 +34,17 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
     setTimeout(() => setCopiedLink(null), 2500);
   };
 
+  const handleDirectOpen = () => {
+    soundManager.playClickSound();
+  };
+
   const handleNativeShare = () => {
     soundManager.playClickSound();
     if (navigator.share) {
       navigator.share({
         title: 'LifeLink – Emergency Blood Donation Platform',
         text: 'Open LifeLink Blood Donation & Emergency Donor Finder:',
-        url: primaryUrl,
+        url: customUrl,
       }).catch(() => {});
     }
   };
@@ -56,8 +54,8 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
     onClose();
   };
 
-  // QR Code encoding the live public website URL
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(primaryUrl)}`;
+  // QR Code encoding the custom domain URL
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(customUrl)}`;
 
   return (
     <div
@@ -79,14 +77,14 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
             </div>
             <div>
               <h3 id="share-modal-title" className="font-bold text-base leading-tight font-['Outfit',sans-serif]">
-                LifeLink Web App
+                LifeLink
               </h3>
-              <p className="text-xs text-red-100">Live Public Website (100% Working)</p>
+              <p className="text-xs text-red-100">Official Mobile & Web Access</p>
             </div>
           </div>
           <button
             onClick={handleClose}
-            className="p-2 rounded-full hover:bg-white/20 active:bg-white/30 transition-colors text-white cursor-pointer"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full hover:bg-white/20 active:bg-white/30 transition-colors text-white cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -96,13 +94,23 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
         {/* Scrollable Modal Content */}
         <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto overscroll-contain">
           {/* Status Note */}
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950">
-            <p className="font-bold flex items-center gap-1.5 mb-1 text-emerald-900">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-700">
+            <p className="font-bold flex items-center gap-1.5 mb-1 text-slate-900">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              Verified Public Live Link
+              Direct Portal Access
             </p>
-            <p className="text-slate-700 leading-relaxed text-[11px] sm:text-xs">
-              This link is hosted publicly on GitHub Pages and opens directly in Chrome, Safari, and on any smartphone without domain errors.
+            <p className="leading-relaxed text-[11px] sm:text-xs">
+              Tap the link or button below to open <strong className="text-slate-900">LifeLink</strong> directly at{' '}
+              <a
+                href={customUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleDirectOpen}
+                className="text-red-600 hover:text-red-700 underline underline-offset-2 font-mono font-bold"
+              >
+                {customUrl}
+              </a>{' '}
+              in a new tab.
             </p>
           </div>
 
@@ -111,40 +119,45 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
             <div className="bg-white p-3 rounded-2xl shadow-xs border border-slate-200 mb-2">
               <img
                 src={qrCodeUrl}
-                alt="Scan to open LifeLink on phone"
+                alt={`Scan to open ${customUrl}`}
                 className="w-36 h-36 object-contain"
                 loading="eager"
               />
             </div>
             <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
               <QrCode className="w-4 h-4 text-red-600 shrink-0" />
-              Scan with phone camera to open website
+              Scan with phone camera to open {customUrl}
             </p>
           </div>
 
-          {/* 1. Working Public Web App Link */}
+          {/* Clickable Direct Website Link */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-slate-800 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                Public Website Link
+                Direct Website Link
               </span>
-              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Verified Live
+              <span className="text-[11px] font-semibold text-emerald-700">
+                Direct Open
               </span>
             </div>
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2 pl-3">
-              <input
-                type="text"
-                readOnly
-                value={primaryUrl}
-                className="w-full text-xs font-mono font-medium bg-transparent text-slate-800 focus:outline-hidden truncate select-all"
-              />
-              <button
-                onClick={() => handleCopy(primaryUrl, 'public')}
-                className="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-1.5 pl-3">
+              <a
+                href={customUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleDirectOpen}
+                className="flex-1 min-w-0 min-h-[44px] flex items-center gap-1.5 text-xs font-mono font-bold text-red-600 hover:text-red-700 hover:underline underline-offset-2 truncate"
+                title={`Open ${customUrl} in a new tab`}
               >
-                {copiedLink === 'public' ? (
+                <span className="truncate">{customUrl}</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <button
+                onClick={() => handleCopy(customUrl, 'custom')}
+                className="min-h-[44px] px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+              >
+                {copiedLink === 'custom' ? (
                   <>
                     <Check className="w-3.5 h-3.5" />
                     <span>Copied</span>
@@ -161,29 +174,31 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
 
           {/* Direct Open in New Tab Button */}
           <a
-            href={primaryUrl}
+            href={customUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
+            onClick={handleDirectOpen}
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
           >
             <ExternalLink className="w-4 h-4 text-emerald-400" />
-            <span>Open Website Directly (New Tab)</span>
+            <span>Open Website Directly</span>
           </a>
 
           {/* Action buttons */}
           <div className="flex flex-col sm:flex-row gap-2 pt-1">
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Open LifeLink Blood Donation App: ${primaryUrl}`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`Open LifeLink Blood Donation App: ${customUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-all shadow-xs"
+              onClick={handleDirectOpen}
+              className="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-all shadow-xs"
             >
               <span>Share via WhatsApp</span>
             </a>
             {typeof navigator !== 'undefined' && 'share' in navigator && (
               <button
                 onClick={handleNativeShare}
-                className="py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-98 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                className="min-h-[44px] py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-98 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
               >
                 <Share2 className="w-4 h-4 text-slate-500" />
                 <span>Share</span>
@@ -191,7 +206,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
             )}
             <button
               onClick={handleClose}
-              className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-98 text-slate-700 text-xs font-semibold text-center transition-all cursor-pointer"
+              className="min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-98 text-slate-700 text-xs font-semibold text-center transition-all cursor-pointer"
             >
               Close
             </button>
