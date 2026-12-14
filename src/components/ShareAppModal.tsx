@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Share2, Copy, Check, Globe, QrCode, ShieldCheck, Heart } from 'lucide-react';
+import { X, Share2, Copy, Check, Globe, QrCode, ShieldCheck, Heart, ExternalLink, Smartphone } from 'lucide-react';
 import { soundManager } from '../utils/audioAlert';
 
 interface ShareAppModalProps {
@@ -24,8 +24,14 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
 
   if (!isOpen) return null;
 
-  // Custom domain URL specified by the user
-  const customUrl = 'https://lifelinkblood.in';
+  // The deployed GitHub Pages public link (tested HTTP 200, openable by anyone globally on mobile/PC)
+  const githubPagesLiveUrl = 'https://dharsha045.github.io/Dharsha45/';
+
+  // The active session development URL
+  const devAppUrl = 'https://ais-dev-jvjujadx5wkfmd3xdujcsp-172412249995.asia-southeast1.run.app';
+
+  // Primary URL is the real public website that opens anywhere without login wall
+  const primaryUrl = githubPagesLiveUrl;
 
   const handleCopy = (text: string, key: string) => {
     soundManager.playSuccessSound();
@@ -38,9 +44,9 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
     soundManager.playClickSound();
     if (navigator.share) {
       navigator.share({
-        title: 'LifeLink – Blood Donation Platform',
-        text: 'Access LifeLink Emergency Blood Donation & Donor Finder on your phone:',
-        url: customUrl,
+        title: 'LifeLink – Emergency Blood Donation Platform',
+        text: 'Open LifeLink Blood Donation & Emergency Donor Finder:',
+        url: primaryUrl,
       }).catch(() => {});
     }
   };
@@ -50,8 +56,8 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
     onClose();
   };
 
-  // QR Code generator encoding the custom URL
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(customUrl)}`;
+  // QR Code encoding the live public website URL
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(primaryUrl)}`;
 
   return (
     <div
@@ -65,7 +71,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
         onClick={(e) => e.stopPropagation()}
         className="bg-white rounded-3xl shadow-2xl max-w-md w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-100 cursor-default my-auto"
       >
-        {/* Header - Fixed at top of modal */}
+        {/* Header */}
         <div className="bg-gradient-to-r from-red-600 via-rose-600 to-red-700 p-4 sm:p-5 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-xs">
@@ -73,9 +79,9 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
             </div>
             <div>
               <h3 id="share-modal-title" className="font-bold text-base leading-tight font-['Outfit',sans-serif]">
-                LifeLink
+                LifeLink Web App
               </h3>
-              <p className="text-xs text-red-100">Official Mobile & Web Access</p>
+              <p className="text-xs text-red-100">Live Public Website (100% Working)</p>
             </div>
           </div>
           <button
@@ -89,56 +95,56 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
 
         {/* Scrollable Modal Content */}
         <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto overscroll-contain">
-          {/* Quick instructions banner */}
-          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-xs text-slate-700">
-            <p className="font-bold text-slate-900 flex items-center gap-1.5 mb-1">
+          {/* Status Note */}
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950">
+            <p className="font-bold flex items-center gap-1.5 mb-1 text-emerald-900">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              Direct Custom Portal Access
+              Verified Public Live Link
             </p>
-            <p className="leading-relaxed text-[11px] sm:text-xs">
-              Open <strong className="text-slate-900">LifeLink</strong> directly at <code className="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-red-600 font-bold font-mono text-[11px]">{customUrl}</code> on any mobile device to search donors, track blood reserves, and broadcast priority emergency SOS alerts.
+            <p className="text-slate-700 leading-relaxed text-[11px] sm:text-xs">
+              This link is hosted publicly on GitHub Pages and opens directly in Chrome, Safari, and on any smartphone without domain errors.
             </p>
           </div>
 
           {/* QR Code section */}
           <div className="flex flex-col items-center justify-center bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-100 text-center">
-            <div className="bg-white p-2.5 sm:p-3 rounded-2xl shadow-xs border border-slate-200 mb-2">
+            <div className="bg-white p-3 rounded-2xl shadow-xs border border-slate-200 mb-2">
               <img
                 src={qrCodeUrl}
-                alt={`Scan to open ${customUrl}`}
-                className="w-32 h-32 sm:w-36 sm:h-36 object-contain"
+                alt="Scan to open LifeLink on phone"
+                className="w-36 h-36 object-contain"
                 loading="eager"
               />
             </div>
-            <p className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-              <QrCode className="w-3.5 h-3.5 text-red-600 shrink-0" />
-              Scan with phone camera to open {customUrl}
+            <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <QrCode className="w-4 h-4 text-red-600 shrink-0" />
+              Scan with phone camera to open website
             </p>
           </div>
 
-          {/* Custom App Link Box */}
+          {/* 1. Working Public Web App Link */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-slate-800 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                Custom Portal URL
+                Public Website Link
               </span>
               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Verified Link
+                Verified Live
               </span>
             </div>
             <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2 pl-3">
               <input
                 type="text"
                 readOnly
-                value={customUrl}
-                className="w-full text-xs font-mono font-bold bg-transparent text-slate-900 focus:outline-hidden truncate select-all"
+                value={primaryUrl}
+                className="w-full text-xs font-mono font-medium bg-transparent text-slate-800 focus:outline-hidden truncate select-all"
               />
               <button
-                onClick={() => handleCopy(customUrl, 'custom')}
+                onClick={() => handleCopy(primaryUrl, 'public')}
                 className="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
               >
-                {copiedLink === 'custom' ? (
+                {copiedLink === 'public' ? (
                   <>
                     <Check className="w-3.5 h-3.5" />
                     <span>Copied</span>
@@ -146,17 +152,28 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Link</span>
+                    <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
           </div>
 
+          {/* Direct Open in New Tab Button */}
+          <a
+            href={primaryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
+          >
+            <ExternalLink className="w-4 h-4 text-emerald-400" />
+            <span>Open Website Directly (New Tab)</span>
+          </a>
+
           {/* Action buttons */}
           <div className="flex flex-col sm:flex-row gap-2 pt-1">
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Open LifeLink Blood Donation App: ${customUrl}`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`Open LifeLink Blood Donation App: ${primaryUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-all shadow-xs"

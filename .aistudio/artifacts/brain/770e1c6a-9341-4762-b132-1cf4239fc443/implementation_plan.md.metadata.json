@@ -1,6 +1,0 @@
-{
-  "summary":  "Plan to fix the Open on Phone / Share Link dialog so that it displays fully on all screen heights with responsive scrolling, closes immediately when tapping the dark backdrop overlay, responds to the Escape key, and provides a clear close button with proper touch targets.",
-  "updatedAt":  "2026-11-09T16:38:20.418748999Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}
